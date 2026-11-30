@@ -1,0 +1,47 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Konfigurera Rapportera Temperatur",
+        "description": "Rapportera temperatur till Temperatur.nu.\n\n{hash_info}",
+        "data": {
+          "hash_code": "Hashkod från Temperatur.nu",
+          "sensor_entity_ids": "Välj temperatursensor(er) (max 3)",
+          "aggregation_method": "Aggregeringsmetod",
+          "entity_name": "Integrationsnamn (valfritt)",
+          "interval": "Rapporteringsintervall (minuter)"
+        }
+      },
+      "power": {
+        "title": "Strömkälla & batterirapportering",
+        "description": "Välj strömkälla och eventuell batteri- eller spänningssensor för varje temperatursensor."
+      }
+    },
+    "error": {
+      "missing_hash": "Hashkod krävs",
+      "missing_sensor": "Minst en sensor måste väljas"
+    },
+    "abort": {
+      "already_configured": "Denna sensor är redan konfigurerad"
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Ändra inställningar",
+        "description": "Uppdatera inställningar för temperaturrapportering",
+        "data": {
+          "hash_code": "Hashkod från Temperatur.nu",
+          "sensor_entity_ids": "Välj temperatursensor(er) (max 3)",
+          "aggregation_method": "Aggregeringsmetod",
+          "entity_name": "Integrationsnamn (valfritt)",
+          "interval": "Rapporteringsintervall (minuter)"
+        }
+      },
+      "power": {
+        "title": "Strömkälla & batterirapportering",
+        "description": "Uppdatera strömkälla och eventuell batteri- eller spänningssensor för varje temperatursensor."
+      }
+    }
+  }
+}
