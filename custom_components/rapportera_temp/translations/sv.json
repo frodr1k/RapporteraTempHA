@@ -9,7 +9,8 @@
           "sensor_entity_id": "Välj temperatursensor",
           "entity_name": "Namn på integration (valfritt)",
           "interval": "Rapporteringsintervall (minuter)",
-          "battery_entity_id": "Batterisensor (valfritt)"
+          "battery_entity_id": "Batterisensor (valfritt)",
+          "mains_powered": "Givaren går på nätström (skickar b=nat)"
         }
       }
     },
@@ -31,7 +32,8 @@
           "sensor_entity_id": "Välj temperatursensor",
           "entity_name": "Namn på integration (valfritt)",
           "interval": "Rapporteringsintervall (minuter)",
-          "battery_entity_id": "Batterisensor (valfritt)"
+          "battery_entity_id": "Batterisensor (valfritt)",
+          "mains_powered": "Givaren går på nätström (skickar b=nat)"
         }
       }
     }

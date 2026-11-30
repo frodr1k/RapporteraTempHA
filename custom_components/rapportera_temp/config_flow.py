@@ -79,6 +79,7 @@ class RapporteraTempConfigFlow(config_entries.ConfigFlow, domain=DOMAIN):
                 vol.Optional("battery_entity_id"): EntitySelector(
                     EntitySelectorConfig(domain="sensor", device_class="battery")
                 ),
+                vol.Optional("mains_powered", default=False): bool,
                 vol.Optional("entity_name", default=""): str,
                 vol.Optional("interval", default=5): NumberSelector(
                     NumberSelectorConfig(
@@ -183,6 +184,10 @@ class RapporteraTempOptionsFlowHandler(config_entries.OptionsFlow):
                     ): EntitySelector(
                         EntitySelectorConfig(domain="sensor", device_class="battery")
                     ),
+                    vol.Optional(
+                        "mains_powered",
+                        default=self._config_entry.data.get("mains_powered", False),
+                    ): bool,
                     vol.Optional(
                         "entity_name",
                         default=self._config_entry.data.get("entity_name", "")

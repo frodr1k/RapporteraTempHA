@@ -9,7 +9,8 @@
           "sensor_entity_id": "Select temperature sensor",
           "entity_name": "Integration name (optional)",
           "interval": "Reporting interval (minutes)",
-          "battery_entity_id": "Battery sensor (optional)"
+          "battery_entity_id": "Battery sensor (optional)",
+          "mains_powered": "Sensor is mains powered (sends b=nat)"
         }
       }
     },
@@ -31,7 +32,8 @@
           "sensor_entity_id": "Select temperature sensor",
           "entity_name": "Integration name (optional)",
           "interval": "Reporting interval (minutes)",
-          "battery_entity_id": "Battery sensor (optional)"
+          "battery_entity_id": "Battery sensor (optional)",
+          "mains_powered": "Sensor is mains powered (sends b=nat)"
         }
       }
     }

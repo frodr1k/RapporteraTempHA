@@ -99,7 +99,10 @@ async def async_setup_entry(hass: HomeAssistant, entry: ConfigEntry) -> bool:
         # Format temperature with dot as decimal separator (US format)
         temp_formatted = f"{aggregated_temp:.1f}"
         url = f"http://www.temperatur.nu/rapportera.php?hash={hash_code}&t={temp_formatted}"
-        battery = _battery_param(hass, entry.data.get("battery_entity_id"))
+        if entry.data.get("mains_powered"):
+            battery = "nat"
+        else:
+            battery = _battery_param(hass, entry.data.get("battery_entity_id"))
         if battery is not None:
             url += f"&b={battery}"
         url += "&via=ha"
