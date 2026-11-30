@@ -6,9 +6,8 @@ from homeassistant.config_entries import ConfigEntry
 from homeassistant.const import UnitOfTemperature
 from homeassistant.core import HomeAssistant
 from homeassistant.helpers.entity_platform import AddEntitiesCallback
-from homeassistant.helpers.update_coordinator import CoordinatorEntity
 
-from .const import DOMAIN
+from .const import DOMAIN, DEFAULT_VIA
 
 _LOGGER = logging.getLogger(__name__)
 
@@ -19,10 +18,13 @@ async def async_setup_entry(
     async_add_entities: AddEntitiesCallback,
 ) -> None:
     """Set up the sensor platform."""
-    async_add_entities([
-        RapporteraTempStatusSensor(hass, config_entry),
-        RapporteraTempTemperatureSensor(hass, config_entry),
-    ], True)
+    async_add_entities(
+        [
+            RapporteraTempStatusSensor(hass, config_entry),
+            RapporteraTempTemperatureSensor(hass, config_entry),
+        ],
+        True,
+    )
 
 
 class RapporteraTempStatusSensor(SensorEntity):
@@ -32,8 +34,9 @@ class RapporteraTempStatusSensor(SensorEntity):
         """Initialize the sensor."""
         self._hass = hass
         self._config_entry = config_entry
-        # Support both old (sensor_entity_id) and new (sensor_entity_ids) configuration
-        sensors = config_entry.data.get("sensor_entity_ids", [config_entry.data.get("sensor_entity_id")])
+        sensors = config_entry.data.get(
+            "sensor_entity_ids", [config_entry.data.get("sensor_entity_id")]
+        )
         if not isinstance(sensors, list):
             sensors = [sensors]
         sensor_count = len([s for s in sensors if s])
@@ -55,17 +58,20 @@ class RapporteraTempStatusSensor(SensorEntity):
         """Return the state attributes."""
         data = self._hass.data.get(DOMAIN, {}).get(self._config_entry.entry_id, {})
         config = data.get("config", self._config_entry.data)
-        
-        # Support both old (single) and new (multiple) sensor format
+
         sensors = config.get("sensor_entity_ids", [config.get("sensor_entity_id")])
         if not isinstance(sensors, list):
             sensors = [sensors]
-        
-        attrs = {
+
+        return {
             "sensors": sensors,
             "sensor_count": len([s for s in sensors if s]),
             "aggregation_method": config.get("aggregation_method", "min"),
+            "active_sensor": data.get("active_sensor"),
             "sensor_temperatures": data.get("sensor_temperatures", {}),
+            "sensor_power_config": config.get("sensor_power_config", {}),
+            "last_reported_battery": data.get("last_reported_battery"),
+            "via": DEFAULT_VIA,
             "hash_code": (config.get("hash_code", "")[:8] + "...") if config.get("hash_code") else "N/A",
             "interval_minutes": config.get("interval", 5),
             "last_update_status": data.get("last_update_status", "pending"),
@@ -73,21 +79,18 @@ class RapporteraTempStatusSensor(SensorEntity):
             "last_update_time": data.get("last_update_time"),
             "last_reported_temperature": data.get("last_reported_temperature"),
         }
-        
-        return attrs
-    
+
     @property
     def icon(self):
         """Return the icon based on status."""
         data = self._hass.data.get(DOMAIN, {}).get(self._config_entry.entry_id, {})
         status = data.get("last_update_status", "pending")
-        
+
         if status == "success":
             return "mdi:cloud-check"
-        elif status == "failed":
+        if status == "failed":
             return "mdi:cloud-alert"
-        else:
-            return "mdi:cloud-upload"
+        return "mdi:cloud-upload"
 
 
 class RapporteraTempTemperatureSensor(SensorEntity):
@@ -117,25 +120,23 @@ class RapporteraTempTemperatureSensor(SensorEntity):
         """Return the state attributes."""
         data = self._hass.data.get(DOMAIN, {}).get(self._config_entry.entry_id, {})
         config = data.get("config", self._config_entry.data)
-        
-        # Support both old (single) and new (multiple) sensor format
+
         sensors = config.get("sensor_entity_ids", [config.get("sensor_entity_id")])
         if not isinstance(sensors, list):
             sensors = [sensors]
-        
-        attrs = {
+
+        return {
             "aggregation_method": config.get("aggregation_method", "min"),
+            "active_sensor": data.get("active_sensor"),
             "source_sensors": sensors,
             "sensor_count": len([s for s in sensors if s]),
             "sensor_temperatures": data.get("sensor_temperatures", {}),
             "last_reported_temperature": data.get("last_reported_temperature"),
+            "last_reported_battery": data.get("last_reported_battery"),
         }
-        
-        return attrs
 
     @property
     def available(self):
         """Return if the sensor is available."""
         data = self._hass.data.get(DOMAIN, {}).get(self._config_entry.entry_id, {})
         return data.get("last_temperature") is not None
-
