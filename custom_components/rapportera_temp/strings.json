@@ -8,7 +8,8 @@
           "hash_code": "Hash code from Temperatur.nu",
           "sensor_entity_id": "Select temperature sensor",
           "entity_name": "Integration name (optional)",
-          "interval": "Reporting interval (minutes)"
+          "interval": "Reporting interval (minutes)",
+          "battery_entity_id": "Battery sensor (optional)"
         }
       }
     },
@@ -29,7 +30,8 @@
           "hash_code": "Hash code from Temperatur.nu",
           "sensor_entity_id": "Select temperature sensor",
           "entity_name": "Integration name (optional)",
-          "interval": "Reporting interval (minutes)"
+          "interval": "Reporting interval (minutes)",
+          "battery_entity_id": "Battery sensor (optional)"
         }
       }
     }

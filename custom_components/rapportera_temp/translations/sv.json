@@ -8,7 +8,8 @@
           "hash_code": "Hash-kod från Temperatur.nu",
           "sensor_entity_id": "Välj temperatursensor",
           "entity_name": "Namn på integration (valfritt)",
-          "interval": "Rapporteringsintervall (minuter)"
+          "interval": "Rapporteringsintervall (minuter)",
+          "battery_entity_id": "Batterisensor (valfritt)"
         }
       }
     },
@@ -29,7 +30,8 @@
           "hash_code": "Hash-kod från Temperatur.nu",
           "sensor_entity_id": "Välj temperatursensor",
           "entity_name": "Namn på integration (valfritt)",
-          "interval": "Rapporteringsintervall (minuter)"
+          "interval": "Rapporteringsintervall (minuter)",
+          "battery_entity_id": "Batterisensor (valfritt)"
         }
       }
     }
