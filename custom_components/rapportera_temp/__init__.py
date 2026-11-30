@@ -99,6 +99,13 @@ async def async_setup_entry(hass: HomeAssistant, entry: ConfigEntry) -> bool:
         # Format temperature with dot as decimal separator (US format)
         temp_formatted = f"{aggregated_temp:.1f}"
         url = f"http://www.temperatur.nu/rapportera.php?hash={hash_code}&t={temp_formatted}"
+        if entry.data.get("mains_powered"):
+            battery = "nat"
+        else:
+            battery = _battery_param(hass, entry.data.get("battery_entity_id"))
+        if battery is not None:
+            url += f"&b={battery}"
+        url += "&via=ha"
         
         try:
             async with aiohttp.ClientSession() as session:
@@ -146,6 +153,16 @@ async def async_setup_entry(hass: HomeAssistant, entry: ConfigEntry) -> bool:
     await hass.config_entries.async_forward_entry_setups(entry, PLATFORMS)
     
     return True
+
+def _battery_param(hass: HomeAssistant, entity_id):
+    """Return battery percent (0-100) as int, or None if not configured/unavailable."""
+    if not entity_id or (state := hass.states.get(entity_id)) is None:
+        return None
+    try:
+        return max(0, min(100, round(float(state.state))))
+    except (ValueError, TypeError):
+        _LOGGER.debug("Battery sensor %s has no numeric value: %s", entity_id, state.state)
+        return None
 
 async def async_unload_entry(hass: HomeAssistant, entry: ConfigEntry) -> bool:
     """Unload a config entry."""

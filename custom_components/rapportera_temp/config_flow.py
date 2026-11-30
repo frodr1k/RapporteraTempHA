@@ -76,6 +76,10 @@ class RapporteraTempConfigFlow(config_entries.ConfigFlow, domain=DOMAIN):
                         mode=SelectSelectorMode.DROPDOWN,
                     )
                 ),
+                vol.Optional("battery_entity_id"): EntitySelector(
+                    EntitySelectorConfig(domain="sensor", device_class="battery")
+                ),
+                vol.Optional("mains_powered", default=False): bool,
                 vol.Optional("entity_name", default=""): str,
                 vol.Optional("interval", default=5): NumberSelector(
                     NumberSelectorConfig(
@@ -122,7 +126,10 @@ class RapporteraTempOptionsFlowHandler(config_entries.OptionsFlow):
                 if not isinstance(sensors, list):
                     sensors = [sensors]
                 user_input["sensor_entity_ids"] = sensors[:3]
-            
+
+            # An emptied optional selector is omitted, so clear it explicitly
+            user_input.setdefault("battery_entity_id", None)
+
             # Generate default entity name if not provided
             if not user_input.get("entity_name"):
                 sensor_count = len(user_input.get("sensor_entity_ids", []))
@@ -171,6 +178,16 @@ class RapporteraTempOptionsFlowHandler(config_entries.OptionsFlow):
                             mode=SelectSelectorMode.DROPDOWN,
                         )
                     ),
+                    vol.Optional(
+                        "battery_entity_id",
+                        description={"suggested_value": self._config_entry.data.get("battery_entity_id")},
+                    ): EntitySelector(
+                        EntitySelectorConfig(domain="sensor", device_class="battery")
+                    ),
+                    vol.Optional(
+                        "mains_powered",
+                        default=self._config_entry.data.get("mains_powered", False),
+                    ): bool,
                     vol.Optional(
                         "entity_name",
                         default=self._config_entry.data.get("entity_name", "")

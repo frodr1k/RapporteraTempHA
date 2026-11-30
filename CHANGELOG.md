@@ -5,6 +5,13 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [Unreleased]
+
+### Added
+- Optional battery sensor: its level is sent to temperatur.nu as `&b=<percent>`, which shows the battery level and warns by email before it runs out
+- Option to mark the sensor as mains powered, which sends `&b=nat`
+- Reports now include `&via=ha` so temperatur.nu can see they come from Home Assistant
+
 ## [1.3.1] - 2026-01-18
 
 ### Fixed
